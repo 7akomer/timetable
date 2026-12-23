@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>جدول التوقيت · L3 إلكترونيك · الفوج 1</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a7a6b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,6 +22,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 36px}
 h1{font-size:22px;margin:0;font-weight:700}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.th{font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;flex:0 0 auto}
+.th:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sub{color:var(--mu);font-size:14px;margin:2px 0 16px}
 .st{background:var(--ac);color:var(--on);border-radius:16px;padding:16px 18px;margin-bottom:18px}
 .st small{font-size:13px;font-weight:500;opacity:.85}
@@ -71,7 +75,7 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
 </head>
 <body>
 <div class="wrap">
-  <h1>جدول التوقيت</h1>
+  <div class="hd"><h1>جدول التوقيت</h1><button class="th" id="theme" type="button">الوضع الليلي</button></div>
   <p class="sub">L3 إلكترونيك · الفوج 1 · السداسي 1 (2026/2027)</p>
   <section class="st" id="st" aria-live="polite"></section>
   <section id="rep"></section>
@@ -268,6 +272,17 @@ function checkNotify(){
   }
   try{localStorage.setItem('sent',JSON.stringify(sent))}catch(e){}
 }
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':mq.matches};
+function themeLabel(){$('theme').textContent=isDark()?'الوضع النهاري':'الوضع الليلي'}
+$('theme').onclick=()=>{
+  const t=isDark()?'light':'dark';
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('theme',t)}catch(e){}
+  themeLabel();
+};
+if(mq.addEventListener)mq.addEventListener('change',themeLabel);
+themeLabel();
 const subBase=location.host+location.pathname.replace(/[^/]*$/,'')+'timetable.ics';
 $('sub').href='webcal://'+subBase;
 $('subcopy').onclick=async()=>{
