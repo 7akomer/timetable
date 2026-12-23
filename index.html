@@ -23,6 +23,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex
 .wrap{max-width:640px;margin:0 auto;padding:20px 16px 36px}
 h1{font-size:22px;margin:0;font-weight:700}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.inst{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+.inst[hidden]{display:none}
+.inst .tx{flex:1}
+.inst .btn{width:auto;margin:0;padding:7px 14px;white-space:nowrap}
+.inst .x{font:inherit;font-size:20px;line-height:1;background:none;border:0;color:var(--mu);cursor:pointer;padding:2px 6px}
 .th{font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;flex:0 0 auto}
 .th:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sub{color:var(--mu);font-size:14px;margin:2px 0 16px}
@@ -77,6 +82,11 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
 <div class="wrap">
   <div class="hd"><h1>جدول التوقيت</h1><button class="th" id="theme" type="button">الوضع الليلي</button></div>
   <p class="sub">L3 إلكترونيك · الفوج 1 · السداسي 1 (2026/2027)</p>
+  <div class="inst" id="inst" hidden>
+    <div class="tx" id="instTxt"></div>
+    <button class="btn p" id="instBtn" type="button" hidden>تثبيت التطبيق الآن</button>
+    <button class="x" id="instX" type="button" aria-label="إغلاق">×</button>
+  </div>
   <section class="st" id="st" aria-live="polite"></section>
   <section id="rep"></section>
   <details class="cfg"><summary>إعدادات الإشعارات</summary>
@@ -283,6 +293,27 @@ $('theme').onclick=()=>{
 };
 if(mq.addEventListener)mq.addEventListener('change',themeLabel);
 themeLabel();
+let dp=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent||'';
+const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instDismissed(){try{return Date.now()-(+localStorage.getItem('instX')||0)<14*864e5}catch(e){return false}}
+function showInst(txt,withBtn){
+  if(standalone()||instDismissed())return;
+  $('instTxt').textContent=txt;$('instBtn').hidden=!withBtn;$('inst').hidden=false;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;showInst('ثبّت الجدول على شاشتك الرئيسية ليفتح كتطبيق.',true)});
+addEventListener('appinstalled',()=>{dp=null;$('inst').hidden=true});
+$('instBtn').onclick=async()=>{
+  if(!dp)return;
+  dp.prompt();
+  try{await dp.userChoice}catch(e){}
+  dp=null;$('inst').hidden=true;
+};
+$('instX').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('instX',Date.now())}catch(e){}};
+if(isIOS&&!standalone()){
+  showInst(/CriOS|FxiOS|EdgiOS/.test(ua)?'لتثبيت الجدول على آيفون افتح الرابط في Safari، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية».':'لتثبيت الجدول: اضغط زر المشاركة في الأسفل ثم اختر «إضافة إلى الشاشة الرئيسية».',false);
+}
 const subBase=location.host+location.pathname.replace(/[^/]*$/,'')+'timetable.ics';
 $('sub').href='webcal://'+subBase;
 $('subcopy').onclick=async()=>{
