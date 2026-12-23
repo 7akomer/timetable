@@ -62,6 +62,7 @@ h1{font-size:22px;margin:0;font-weight:700}
 .crow input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .crow input[type=number]{width:66px;font:inherit;padding:4px 6px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
 .btn{font:inherit;font-size:14px;font-weight:500;width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
+a.btn{display:block;text-align:center;text-decoration:none}
 .btn.p{background:var(--ac);color:var(--on)}
 .hint{color:var(--mu);font-size:12.5px;margin:10px 0 0}
 footer a{color:inherit}
@@ -71,14 +72,20 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
 <body>
 <div class="wrap">
   <h1>جدول التوقيت</h1>
-  <p class="sub">L3 إلكترونيك · الفوج 1 · السداسي 2 (2026/2027)</p>
+  <p class="sub">L3 إلكترونيك · الفوج 1 · السداسي 1 (2026/2027)</p>
   <section class="st" id="st" aria-live="polite"></section>
   <section id="rep"></section>
   <details class="cfg"><summary>إعدادات الإشعارات</summary>
+    <p class="hint" style="margin:8px 0 6px"><b>الأسهل (مرة واحدة فقط):</b> اشترك في تقويم الفوج فتصلك تنبيهات كل الحصص والتعويضات تلقائياً، ويتحدّث وحده عند أي تعويض جديد.</p>
+    <a class="btn p" id="sub" href="#">الاشتراك في التقويم (آيفون)</a>
+    <button class="btn" id="subcopy">نسخ رابط الاشتراك (أندرويد وGoogle Calendar)</button>
+    <p class="hint">التنبيهات في هذا الاشتراك ثابتة: 10 دقائق قبل المحاضرات وحصص TD، و15 دقيقة قبل TP. على أندرويد: افتح calendar.google.com من المتصفح ← إضافة تقويم أخرى ← من عنوان URL، والصق الرابط، ثم اضبط الإشعارات للتقويم من إعداداته.</p>
+    <details style="margin-top:12px"><summary style="font-weight:500;font-size:14px">تخصيص مدة التنبيه (متقدم)</summary>
     <div id="cfgRows"></div>
-    <button class="btn p" id="ics">تنزيل تقويم التنبيهات (.ics)</button>
+    <button class="btn" id="ics">تنزيل تقويم بالمدة التي اخترتها (.ics)</button>
     <button class="btn" id="perm">تفعيل إشعارات التطبيق</button>
-    <p class="hint">للتنبيه المضمون حتى والهاتف مقفل: نزّل ملف التقويم ثم افتحه وأضف الأحداث إلى تقويم هاتفك (تتكرر أسبوعياً 16 أسبوعاً بمدة التنبيه التي اخترتها). عند تغيير المدة أعد التنزيل، وإن ظهرت أحداث مكررة فاحذف القديمة. أما إشعارات التطبيق فتصل فقط والتطبيق مفتوح أو في الخلفية.</p>
+    <p class="hint">لا تستعمل هذا مع الاشتراك أعلاه حتى لا تتكرر الحصص في تقويمك. إشعارات التطبيق تصل فقط والتطبيق مفتوح أو في الخلفية.</p>
+    </details>
   </details>
   <nav class="tabs" id="tabs" aria-label="أيام الأسبوع"></nav>
   <main id="day"></main>
@@ -261,6 +268,13 @@ function checkNotify(){
   }
   try{localStorage.setItem('sent',JSON.stringify(sent))}catch(e){}
 }
+const subBase=location.host+location.pathname.replace(/[^/]*$/,'')+'timetable.ics';
+$('sub').href='webcal://'+subBase;
+$('subcopy').onclick=async()=>{
+  const u='https://'+subBase;
+  try{await navigator.clipboard.writeText(u);$('subcopy').textContent='تم نسخ الرابط ✓'}catch(e){prompt('انسخ الرابط:',u)}
+  setTimeout(()=>$('subcopy').textContent='نسخ رابط الاشتراك (أندرويد وGoogle Calendar)',2500);
+};
 renderCfg();permLabel();
 function tick(){renderStatus();renderRep();renderTabs();renderDay();checkNotify()}
 loadR();setInterval(tick,20000);setInterval(loadR,600000);
