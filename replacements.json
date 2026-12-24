@@ -1,29 +1,21 @@
 [
  
+ 
   {
-    "date": "2026-12-24",
-    "start": "02:30",
-    "end": "04:30",
-    "name": "ELECTRONIC",
+    "date": "2026-12-28",
+    "start": "15:20",
+    "end": "16:30",
+    "name": "Local computer networks",
     "kind": "td",
     "place": "Classroom 16",
-    "prof": "Prf ",
+    "prof": "Prf Dhahraoui",
     "note": "تعويض عن حصة الأسبوع الماضي"
   },
+
  {
     "date": "2026-12-24",
-    "start": "03:00",
-    "end": "08:30",
-    "name": "ELECTRONIC",
-    "kind": "td",
-    "place": "Classroom 16",
-    "prof": "Prf ",
-    "note": "تعويض عن حصة الأسبوع الماضي"
-  },
- {
-    "date": "2026-12-24",
-    "start": "08:30",
-    "end": "011:30",
+    "start": "16:40",
+    "end": "18:00",
     "name": "ELECTRONIC",
     "kind": "td",
     "place": "Classroom 16",
