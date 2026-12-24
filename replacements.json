@@ -1,15 +1,17 @@
 [
  
  
- {
+[
+  {
     "date": "2026-12-24",
-    "start": "16:40",
-    "end": "18:00",
-    "name": "ELECTRONIC",
+    "start": "15:45",
+    "end": "14:30",
+    "name": "Local computer networks",
     "kind": "td",
     "place": "Classroom 16",
-    "prof": "Prf ",
+    "prof": "Prf Dhahraoui",
     "note": "تعويض عن حصة الأسبوع الماضي"
   }
+]
  
 ]
