@@ -9,5 +9,26 @@
     "place": "Classroom 16",
     "prof": "Prf ",
     "note": "تعويض عن حصة الأسبوع الماضي"
-  }
+  },
+ {
+    "date": "2026-12-24",
+    "start": "02:50",
+    "end": "08:30",
+    "name": "ELECTRONIC",
+    "kind": "td",
+    "place": "Classroom 16",
+    "prof": "Prf ",
+    "note": "تعويض عن حصة الأسبوع الماضي"
+  },
+ {
+    "date": "2026-12-24",
+    "start": "08:30",
+    "end": "011:30",
+    "name": "ELECTRONIC",
+    "kind": "td",
+    "place": "Classroom 16",
+    "prof": "Prf ",
+    "note": "تعويض عن حصة الأسبوع الماضي"
+  },
+ 
 ]
