@@ -28,6 +28,13 @@ h1{font-size:22px;margin:0;font-weight:700}
 .inst .tx{flex:1}
 .inst .btn{width:auto;margin:0;padding:7px 14px;white-space:nowrap}
 .inst .x{font:inherit;font-size:20px;line-height:1;background:none;border:0;color:var(--mu);cursor:pointer;padding:2px 6px}
+.help{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:22px}
+.help>summary{cursor:pointer;font-weight:700;font-size:15px}
+.help .lead{color:var(--mu);font-size:13px;margin:6px 0 4px}
+.hi{border-top:1px solid var(--ln);padding:8px 0}
+.hi summary{cursor:pointer;font-weight:500;font-size:14px}
+.hi p{margin:6px 0 2px;color:var(--mu);font-size:13.5px}
+.hb{display:flex;gap:6px}
 .th{font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;flex:0 0 auto}
 .th:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sub{color:var(--mu);font-size:14px;margin:2px 0 16px}
@@ -80,7 +87,7 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><h1>جدول التوقيت</h1><button class="th" id="theme" type="button">الوضع الليلي</button></div>
+  <div class="hd"><h1>جدول التوقيت</h1><div class="hb"><button class="th" id="helpBtn" type="button">مساعدة</button><button class="th" id="theme" type="button">الوضع الليلي</button></div></div>
   <p class="sub">L3 إلكترونيك · الفوج 1 · السداسي 1 (2026/2027)</p>
   <div class="inst" id="inst" hidden>
     <div class="tx" id="instTxt"></div>
@@ -97,18 +104,30 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
     </div>
     <p class="hint" style="margin:12px 0 2px"><b>مدة التنبيه قبل الحصة:</b></p>
     <div id="cfgRows"></div>
-    <p class="hint" style="margin:14px 0 6px"><b>أو اشترك في التقويم:</b> تصلك تنبيهات كل الحصص والتعويضات من تقويم هاتفك.</p>
-    <a class="btn p" id="sub" href="#">الاشتراك في التقويم</a>
-    <button class="btn" id="subcopy">نسخ رابط الاشتراك</button>
-    <p class="hint">اضغط الزر ثم «إضافة» (Add). التنبيهات في هذا الاشتراك ثابتة: 10 دقائق قبل المحاضرات وحصص TD، و15 دقيقة قبل TP. على أندرويد إن لم تظهر الحصص في تطبيق Google Calendar فافتح القائمة ☰ وعلّم تقويم «جدول الفوج 1». وقد يتأخر ظهور التعويضات الجديدة حتى يوم كامل، فاعتمد أيضاً على إعلان المجموعة.</p>
+    <p class="hint" style="margin:14px 0 6px"><b>أضف الجدول إلى تقويم هاتفك:</b> مجاناً ومرة واحدة فقط. تصلك تنبيهات كل الحصص والتعويضات حتى والتطبيق مغلق. اختر هاتفك:</p>
+    <a class="btn p" id="subI" href="#">آيفون: أضف الجدول إلى تقويمي</a>
+    <a class="btn p" id="subA" href="#">أندرويد: أضف الجدول إلى Google Calendar</a>
+    <button class="btn" id="subcopy">نسخ رابط التقويم</button>
+    <p class="hint">اضغط الزر ثم «إضافة» (Add)، وهذا كل شيء. التنبيه المقترح: 10 دقائق قبل المحاضرات وحصص TD، و15 دقيقة قبل TP. إن لم تظهر الحصص على أندرويد فافتح القائمة ☰ في تطبيق Google Calendar وعلّم تقويم «جدول الفوج 1». ولأي سؤال عن التأخير: زر «مساعدة» في الأعلى.</p>
     <details style="margin-top:12px"><summary style="font-weight:500;font-size:14px">ملف تقويم بمدتك الخاصة (متقدم)</summary>
     <button class="btn" id="ics">تنزيل تقويم بالمدة التي اخترتها (.ics)</button>
     <button class="btn" id="perm">تفعيل إشعارات التطبيق</button>
-    <p class="hint">لا تستعمل هذا مع الاشتراك أعلاه حتى لا تتكرر الحصص في تقويمك. إشعارات التطبيق تصل فقط والتطبيق مفتوح أو في الخلفية.</p>
+    <p class="hint">لا تستعمل هذا مع إضافة التقويم أعلاه حتى لا تتكرر الحصص في تقويمك. إشعارات التطبيق تصل فقط والتطبيق مفتوح أو في الخلفية.</p>
     </details>
   </details>
   <nav class="tabs" id="tabs" aria-label="أيام الأسبوع"></nav>
   <main id="day"></main>
+  <details class="help" id="help"><summary>مساعدة: لماذا تأخر التنبيه؟</summary>
+    <p class="lead">قبل أن تتهم التطبيق، جرّب هذه. أغلب المشاكل لها سبب بسيط ومعروف.</p>
+    <details class="hi"><summary>لم يصلني تنبيه الحصة</summary><p>غالباً الجدول بريء والهاتف هو المتهم. هواتف مثل شاومي وسامسونج توقف التطبيقات لتوفير البطارية، ومنها التقويم، فيصمت وهو يظن أنه يخدمك. فعّل «التشغيل التلقائي» (Autostart)، واجعل البطارية لتطبيق التقويم «بدون قيود»، وتأكد أن إشعاراته مسموحة.</p></details>
+    <details class="hi"><summary>أضاف المسؤول تعويضاً ولم يصلني تنبيهه</summary><p>تقويم Google لا يستعجل: يحدّث الجداول المضافة إليه مرة في اليوم تقريباً، وقد يتأخر أكثر. فتعويض أُعلن قبل أقل من يوم قد يفوته التنبيه. لكنه يظهر هنا في «التعويضات القادمة» خلال دقائق، فالموقع أسرع من التقويم. (لا تلُم التقويم، فهو لا يعرف أن عندك حصة غداً.)</p></details>
+    <details class="hi"><summary>التنبيه يأتي في وقت غير مناسب</summary><p>مدة التنبيه تُضبط من إعدادات إشعارات هذا التقويم في تطبيق التقويم نفسه، وليس من الموقع. والمقترح 10 دقائق، و15 قبل TP.</p></details>
+    <details class="hi"><summary>أضفت الجدول لكن الحصص لا تظهر في تطبيق التقويم</summary><p>افتح القائمة ☰ في Google Calendar وعلّم المربع أمام «جدول الفوج 1». التقويمات غير المعلّمة لا تُعرض، حتى لو كانت موجودة.</p></details>
+    <details class="hi"><summary>حصة بدون قاعة</summary><p>الجدول الرسمي لم يذكر قاعتها (حصص السبت مثلاً). ليس خطأ في الموقع، وليس خطأك. اسأل الأستاذ أو راجع لوحة الإعلانات.</p></details>
+    <details class="hi"><summary>الموقع يعرض شيئاً قديماً</summary><p>أغلقه وافتحه مرة أو مرتين، فهو يحمّل النسخة الجديدة في الخلفية ويعرضها في الفتح التالي.</p></details>
+    <details class="hi"><summary>الحصة «الجارية الآن» ليست كذلك</summary><p>الموقع يقرأ ساعة هاتفك. إن كانت ساعتك متقدمة أو متأخرة فالجدول سيصدّقها ولن يجادلك. فعّل ضبط الوقت التلقائي.</p></details>
+    <details class="hi"><summary>فتحت الملف على آيفون فظهرت صفحة فارغة</summary><p>المعاينة السريعة لا تشغّل الموقع. لا تتبادلوا الملف، تبادلوا الرابط وافتحوه في Safari.</p></details>
+  </details>
   <footer>
     <div>UKMO – FNTIC · قسم الإلكترونيك والاتصالات</div>
     <div style="margin-top:4px"><a href="https://github.com/7akomer" target="_blank" rel="noopener" dir="ltr">github.com/7akomer</a></div>
@@ -306,6 +325,7 @@ function checkNotify(){
   }
   try{localStorage.setItem('sent',JSON.stringify(sent))}catch(e){}
 }
+$('helpBtn').onclick=()=>{const h=$('help');h.open=true;h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 const mq=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':mq.matches};
 function themeLabel(){$('theme').textContent=isDark()?'الوضع النهاري':'الوضع الليلي'}
@@ -340,12 +360,12 @@ if(isIOS&&!standalone()){
 }
 const subBase=location.host+location.pathname.replace(/[^/]*$/,'')+'timetable.ics';
 const calUrl='webcal://'+subBase;
-$('sub').href=isIOS?calUrl:'https://calendar.google.com/calendar/r?cid='+calUrl;
-if(!isIOS)$('sub').textContent='الاشتراك في Google Calendar';
+$('subI').href=calUrl;
+$('subA').href='https://calendar.google.com/calendar/r?cid='+calUrl;
 $('subcopy').onclick=async()=>{
   const u='https://'+subBase;
   try{await navigator.clipboard.writeText(u);$('subcopy').textContent='تم نسخ الرابط ✓'}catch(e){prompt('انسخ الرابط:',u)}
-  setTimeout(()=>$('subcopy').textContent='نسخ رابط الاشتراك',2500);
+  setTimeout(()=>$('subcopy').textContent='نسخ رابط التقويم',2500);
 };
 let CFG={};
 const ub64=x=>Uint8Array.from(atob((x+'='.repeat((4-x.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
