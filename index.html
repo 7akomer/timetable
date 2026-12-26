@@ -113,10 +113,10 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
       <button class="btn p" id="pushBtn" type="button">تفعيل الإشعارات الفورية</button>
       <p class="hint" id="pushMsg"></p>
     </div>
-    <p class="hint" style="margin:8px 0 6px"><b>فعّل الإشعارات:</b> أضف الجدول إلى تقويم هاتفك مرة واحدة، فتصلك تنبيهات كل الحصص والتعويضات حتى والموقع مغلق. مجاني تماماً.</p>
-    <a class="btn p" id="subI" href="#">تفعيل الإشعارات</a>
+    <p class="hint" style="margin:8px 0 6px"><b> فعّل الإشعارات:</b> سيتم اضافة الجدول إلى تقويم هاتفك، لتصلك تنبيهات كل الحصص والتعويضات .</p>
+    <a class="btn p" id="subI" href="#">(عبر التقويم الافتراضي لجهازك) تفعيل الإشعارات</a>
     <p class="hint">يفتح تطبيق التقويم في هاتفك ويضيف الجدول تلقائياً. اضغط «إضافة» إن طُلب منك.</p>
-    <a class="btn" id="subA" href="#">لم يعمل؟ فعّلها عبر Google Calendar</a>
+    <a class="btn" id="subA" href="#">(عبر Google Calendar) تفعيل</a>
     <button class="btn" id="subcopy" type="button">نسخ رابط التقويم</button>
     <p class="hint">التنبيه المقترح: 10 دقائق قبل المحاضرات وحصص TD، و15 دقيقة قبل TP. تضبطه من إعدادات إشعارات التقويم في هاتفك.</p>
     <details style="margin-top:12px"><summary style="font-weight:500;font-size:14px">تخصيص مدة التنبيه (متقدم)</summary>
@@ -128,20 +128,21 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
   <nav class="tabs" id="tabs" aria-label="أيام الأسبوع"></nav>
   <main id="day"></main>
   <details class="help" id="help"><summary>مساعدة</summary>
-    <p class="lead">إجابات سريعة عن أكثر الأسئلة شيوعاً.</p>
+    <p class="lead">إجابات سريعة .</p>
     <details class="hi"><summary>لم تصلني تنبيهات الحصص</summary><p>هواتف مثل شاومي وسامسونج توقف التطبيقات في الخلفية لتوفير البطارية، ومنها تطبيق التقويم. فعّل «التشغيل التلقائي» (Autostart)، واجعل البطارية لتطبيق التقويم «بدون قيود»، وتأكد أن إشعاراته مسموحة.</p></details>
     <details class="hi"><summary>أضاف المسؤول تعويضاً ولم يصلني تنبيهه</summary><p>Google Calendar يحدّث التقاويم المضافة إليه مرة في اليوم تقريباً، وقد يتأخر أكثر. فتعويض أُعلن قبل أقل من يوم قد لا يُنبَّه به. لكنه يظهر في هذه الصفحة تحت «التعويضات القادمة» خلال دقائق.</p></details>
     <details class="hi"><summary>لماذا لا تصلني إشعارات من الموقع نفسه؟</summary><p>المواقع لا تستطيع تنبيهك وهي مغلقة. لذلك تأتي التنبيهات من تقويم هاتفك، فهو الذي يعمل في الخلفية ويطلقها في وقتها.</p></details>
     <details class="hi"><summary>ظهرت الحصص مكررة أو وصلني تنبيهان</summary><p>غالباً أضفت الجدول مرتين، مثلاً في تقويم الهاتف وفي Google Calendar. احذف تقويم «جدول الفوج 1» من إحداهما.</p></details>
     <details class="hi"><summary>التنبيه يأتي في وقت غير مناسب</summary><p>المدة تُضبط من إعدادات إشعارات التقويم في هاتفك، وليس من الموقع. والمقترح 10 دقائق، و15 دقيقة قبل TP.</p></details>
     <details class="hi"><summary>أضفت الجدول لكن الحصص لا تظهر في Google Calendar</summary><p>افتح القائمة ☰ وعلّم المربع أمام «جدول الفوج 1». التقاويم غير المعلّمة لا تُعرض.</p></details>
-    <details class="hi"><summary>حصة بدون قاعة</summary><p>الجدول الرسمي لم يذكر قاعتها (حصص السبت مثلاً). اسأل الأستاذ أو راجع لوحة الإعلانات.</p></details>
-    <details class="hi"><summary>الموقع يعرض شيئاً قديماً</summary><p>أغلقه وافتحه مرة أو مرتين لتظهر النسخة الجديدة.</p></details>
+    <details class="hi"><summary>ميزة تفعيل الاشعارات عبر التقويم الافتراضي لجهازك لم تعمل</summary><p>بعض الاصدارات القديمة من اجهزة اندرويد ليس لديها تقويم افتراضي .قم بتفعيل الاشعارات عبر  Google Calendar. .</p></details>
     <details class="hi"><summary>الحصة «الجارية الآن» غير صحيحة</summary><p>الموقع يقرأ ساعة هاتفك. فعّل ضبط الوقت التلقائي.</p></details>
-    <details class="hi"><summary>ظهرت صفحة فارغة على آيفون عند فتح الملف</summary><p>المعاينة السريعة لا تشغّل الموقع. تبادلوا الرابط بدل الملف، وافتحوه في Safari.</p></details>
+    <details class="hi"><summary>لم تظهر ميزة تثبيت التطبيق بعد</summary><p> يحتاج جهازك الى بعض الوقت ليتأكد من أمان الموقع .كل ماعليك فعله هوا زيارة الموقع مرتين او ثلاثة لتظهر لديك الميزة.</p></details>
+    <details class="hi"><summary>لم يظهر خيار اضافة الى الشاشة الرئيسية لأجهزة آيفون</summary><p> افتح الموقع من google او safari .</p></details>
+  </details>
   </details>
   <footer>
-    <div>UKMO – FNTIC · قسم الإلكترونيك والاتصالات</div>
+    <div># **© 2027 All Rights Reserved.**</div>
     <div style="margin-top:4px"><a href="https://github.com/7akomer" target="_blank" rel="noopener" dir="ltr">github.com/7akomer</a></div>
   </footer>
 </div>
