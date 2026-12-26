@@ -35,6 +35,17 @@ h1{font-size:22px;margin:0;font-weight:700}
 .hi summary{cursor:pointer;font-weight:500;font-size:14px}
 .hi p{margin:6px 0 2px;color:var(--mu);font-size:13.5px}
 .hb{display:flex;gap:6px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.tx,.tx *{transition:background-color .5s ease,color .5s ease,border-color .5s ease !important}
+.th.ico{width:38px;height:38px;padding:0;display:grid;place-items:center;overflow:hidden}
+.th.ico svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .35s}
+.th.ico .sun{transform:rotate(-120deg) scale(.3);opacity:0}
+.th.ico .moon{transform:rotate(0) scale(1);opacity:1}
+.th.ico[data-ic="sun"] .sun{transform:rotate(0) scale(1);opacity:1}
+.th.ico[data-ic="sun"] .moon{transform:rotate(120deg) scale(.3);opacity:0}
+@media (prefers-reduced-motion:reduce){.th.ico svg{transition:none}}
 .th{font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;flex:0 0 auto}
 .th:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sub{color:var(--mu);font-size:14px;margin:2px 0 16px}
@@ -87,7 +98,7 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><h1>جدول التوقيت</h1><div class="hb"><button class="th" id="helpBtn" type="button">مساعدة</button><button class="th" id="theme" type="button">الوضع الليلي</button></div></div>
+  <div class="hd"><h1>جدول التوقيت</h1><div class="hb"><button class="th" id="helpBtn" type="button">مساعدة</button><button class="th ico" id="theme" type="button" data-ic="moon" aria-label="التبديل إلى الوضع الليلي"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div>
   <p class="sub">L3 إلكترونيك · الفوج 1 · السداسي 1 (2026/2027)</p>
   <div class="inst" id="inst" hidden>
     <div class="tx" id="instTxt"></div>
@@ -96,37 +107,38 @@ footer{margin-top:30px;text-align:center;color:var(--mu);font-size:13px}
   </div>
   <section class="st" id="st" aria-live="polite"></section>
   <section id="rep"></section>
-  <details class="cfg"><summary>إعدادات الإشعارات</summary>
-    <div id="pushBox" hidden>
+  <details class="cfg"><summary>تفعيل الإشعارات</summary>
+<div id="pushBox" hidden>
       <p class="hint" style="margin:8px 0 6px"><b>الأفضل:</b> إشعارات فورية تصل إلى هاتفك قبل كل حصة وبعد إعلان أي تعويض، بدون تطبيق إضافي.</p>
       <button class="btn p" id="pushBtn" type="button">تفعيل الإشعارات الفورية</button>
       <p class="hint" id="pushMsg"></p>
     </div>
-    <p class="hint" style="margin:12px 0 2px"><b>مدة التنبيه قبل الحصة:</b></p>
-    <div id="cfgRows"></div>
-    <p class="hint" style="margin:14px 0 6px"><b>أضف الجدول إلى تقويم هاتفك:</b> مجاناً ومرة واحدة فقط. تصلك تنبيهات كل الحصص والتعويضات حتى والتطبيق مغلق. اختر هاتفك:</p>
-    <a class="btn p" id="subI" href="#">آيفون: أضف الجدول إلى تقويمي</a>
-    <a class="btn p" id="subA" href="#">أندرويد: أضف الجدول إلى Google Calendar</a>
-    <button class="btn" id="subcopy">نسخ رابط التقويم</button>
-    <p class="hint">اضغط الزر ثم «إضافة» (Add)، وهذا كل شيء. التنبيه المقترح: 10 دقائق قبل المحاضرات وحصص TD، و15 دقيقة قبل TP. إن لم تظهر الحصص على أندرويد فافتح القائمة ☰ في تطبيق Google Calendar وعلّم تقويم «جدول الفوج 1». ولأي سؤال عن التأخير: زر «مساعدة» في الأعلى.</p>
-    <details style="margin-top:12px"><summary style="font-weight:500;font-size:14px">ملف تقويم بمدتك الخاصة (متقدم)</summary>
-    <button class="btn" id="ics">تنزيل تقويم بالمدة التي اخترتها (.ics)</button>
-    <button class="btn" id="perm">تفعيل إشعارات التطبيق</button>
-    <p class="hint">لا تستعمل هذا مع إضافة التقويم أعلاه حتى لا تتكرر الحصص في تقويمك. إشعارات التطبيق تصل فقط والتطبيق مفتوح أو في الخلفية.</p>
+    <p class="hint" style="margin:8px 0 6px"><b>فعّل الإشعارات:</b> أضف الجدول إلى تقويم هاتفك مرة واحدة، فتصلك تنبيهات كل الحصص والتعويضات حتى والموقع مغلق. مجاني تماماً.</p>
+    <a class="btn p" id="subI" href="#">تفعيل الإشعارات</a>
+    <p class="hint">يفتح تطبيق التقويم في هاتفك ويضيف الجدول تلقائياً. اضغط «إضافة» إن طُلب منك.</p>
+    <a class="btn" id="subA" href="#">لم يعمل؟ فعّلها عبر Google Calendar</a>
+    <button class="btn" id="subcopy" type="button">نسخ رابط التقويم</button>
+    <p class="hint">التنبيه المقترح: 10 دقائق قبل المحاضرات وحصص TD، و15 دقيقة قبل TP. تضبطه من إعدادات إشعارات التقويم في هاتفك.</p>
+    <details style="margin-top:12px"><summary style="font-weight:500;font-size:14px">تخصيص مدة التنبيه (متقدم)</summary>
+      <div id="cfgRows"></div>
+      <button class="btn" id="ics" type="button">تنزيل تقويم بالمدة التي اخترتها (.ics)</button>
+      <p class="hint">يُنزَّل الملف مرة واحدة ولا يتحدث تلقائياً. لا تستعمله مع التفعيل أعلاه حتى لا تتكرر الحصص في تقويمك.</p>
     </details>
   </details>
   <nav class="tabs" id="tabs" aria-label="أيام الأسبوع"></nav>
   <main id="day"></main>
-  <details class="help" id="help"><summary>مساعدة: لماذا تأخر التنبيه؟</summary>
-    <p class="lead">قبل أن تتهم التطبيق، جرّب هذه. أغلب المشاكل لها سبب بسيط ومعروف.</p>
-    <details class="hi"><summary>لم يصلني تنبيه الحصة</summary><p>غالباً الجدول بريء والهاتف هو المتهم. هواتف مثل شاومي وسامسونج توقف التطبيقات لتوفير البطارية، ومنها التقويم، فيصمت وهو يظن أنه يخدمك. فعّل «التشغيل التلقائي» (Autostart)، واجعل البطارية لتطبيق التقويم «بدون قيود»، وتأكد أن إشعاراته مسموحة.</p></details>
-    <details class="hi"><summary>أضاف المسؤول تعويضاً ولم يصلني تنبيهه</summary><p>تقويم Google لا يستعجل: يحدّث الجداول المضافة إليه مرة في اليوم تقريباً، وقد يتأخر أكثر. فتعويض أُعلن قبل أقل من يوم قد يفوته التنبيه. لكنه يظهر هنا في «التعويضات القادمة» خلال دقائق، فالموقع أسرع من التقويم. (لا تلُم التقويم، فهو لا يعرف أن عندك حصة غداً.)</p></details>
-    <details class="hi"><summary>التنبيه يأتي في وقت غير مناسب</summary><p>مدة التنبيه تُضبط من إعدادات إشعارات هذا التقويم في تطبيق التقويم نفسه، وليس من الموقع. والمقترح 10 دقائق، و15 قبل TP.</p></details>
-    <details class="hi"><summary>أضفت الجدول لكن الحصص لا تظهر في تطبيق التقويم</summary><p>افتح القائمة ☰ في Google Calendar وعلّم المربع أمام «جدول الفوج 1». التقويمات غير المعلّمة لا تُعرض، حتى لو كانت موجودة.</p></details>
-    <details class="hi"><summary>حصة بدون قاعة</summary><p>الجدول الرسمي لم يذكر قاعتها (حصص السبت مثلاً). ليس خطأ في الموقع، وليس خطأك. اسأل الأستاذ أو راجع لوحة الإعلانات.</p></details>
-    <details class="hi"><summary>الموقع يعرض شيئاً قديماً</summary><p>أغلقه وافتحه مرة أو مرتين، فهو يحمّل النسخة الجديدة في الخلفية ويعرضها في الفتح التالي.</p></details>
-    <details class="hi"><summary>الحصة «الجارية الآن» ليست كذلك</summary><p>الموقع يقرأ ساعة هاتفك. إن كانت ساعتك متقدمة أو متأخرة فالجدول سيصدّقها ولن يجادلك. فعّل ضبط الوقت التلقائي.</p></details>
-    <details class="hi"><summary>فتحت الملف على آيفون فظهرت صفحة فارغة</summary><p>المعاينة السريعة لا تشغّل الموقع. لا تتبادلوا الملف، تبادلوا الرابط وافتحوه في Safari.</p></details>
+  <details class="help" id="help"><summary>مساعدة</summary>
+    <p class="lead">إجابات سريعة عن أكثر الأسئلة شيوعاً.</p>
+    <details class="hi"><summary>لم تصلني تنبيهات الحصص</summary><p>هواتف مثل شاومي وسامسونج توقف التطبيقات في الخلفية لتوفير البطارية، ومنها تطبيق التقويم. فعّل «التشغيل التلقائي» (Autostart)، واجعل البطارية لتطبيق التقويم «بدون قيود»، وتأكد أن إشعاراته مسموحة.</p></details>
+    <details class="hi"><summary>أضاف المسؤول تعويضاً ولم يصلني تنبيهه</summary><p>Google Calendar يحدّث التقاويم المضافة إليه مرة في اليوم تقريباً، وقد يتأخر أكثر. فتعويض أُعلن قبل أقل من يوم قد لا يُنبَّه به. لكنه يظهر في هذه الصفحة تحت «التعويضات القادمة» خلال دقائق.</p></details>
+    <details class="hi"><summary>لماذا لا تصلني إشعارات من الموقع نفسه؟</summary><p>المواقع لا تستطيع تنبيهك وهي مغلقة. لذلك تأتي التنبيهات من تقويم هاتفك، فهو الذي يعمل في الخلفية ويطلقها في وقتها.</p></details>
+    <details class="hi"><summary>ظهرت الحصص مكررة أو وصلني تنبيهان</summary><p>غالباً أضفت الجدول مرتين، مثلاً في تقويم الهاتف وفي Google Calendar. احذف تقويم «جدول الفوج 1» من إحداهما.</p></details>
+    <details class="hi"><summary>التنبيه يأتي في وقت غير مناسب</summary><p>المدة تُضبط من إعدادات إشعارات التقويم في هاتفك، وليس من الموقع. والمقترح 10 دقائق، و15 دقيقة قبل TP.</p></details>
+    <details class="hi"><summary>أضفت الجدول لكن الحصص لا تظهر في Google Calendar</summary><p>افتح القائمة ☰ وعلّم المربع أمام «جدول الفوج 1». التقاويم غير المعلّمة لا تُعرض.</p></details>
+    <details class="hi"><summary>حصة بدون قاعة</summary><p>الجدول الرسمي لم يذكر قاعتها (حصص السبت مثلاً). اسأل الأستاذ أو راجع لوحة الإعلانات.</p></details>
+    <details class="hi"><summary>الموقع يعرض شيئاً قديماً</summary><p>أغلقه وافتحه مرة أو مرتين لتظهر النسخة الجديدة.</p></details>
+    <details class="hi"><summary>الحصة «الجارية الآن» غير صحيحة</summary><p>الموقع يقرأ ساعة هاتفك. فعّل ضبط الوقت التلقائي.</p></details>
+    <details class="hi"><summary>ظهرت صفحة فارغة على آيفون عند فتح الملف</summary><p>المعاينة السريعة لا تشغّل الموقع. تبادلوا الرابط بدل الملف، وافتحوه في Safari.</p></details>
   </details>
   <footer>
     <div>UKMO – FNTIC · قسم الإلكترونيك والاتصالات</div>
@@ -268,14 +280,6 @@ $('cfgRows').addEventListener('change',e=>{
   else{cfg[k].min=Math.max(1,Math.min(720,parseInt(i.value)||10));i.value=cfg[k].min}
   saveCfg();syncPrefs();
 });
-function permLabel(){
-  $('perm').textContent=('Notification' in window&&Notification.permission==='granted')?'إشعارات التطبيق مفعّلة ✓':'تفعيل إشعارات التطبيق';
-}
-$('perm').onclick=async()=>{
-  if(!('Notification' in window)){alert('هذا المتصفح لا يدعم الإشعارات. على آيفون ثبّت التطبيق من Safari أولاً (iOS 16.4 أو أحدث) ثم افتحه من الشاشة الرئيسية.');return}
-  try{await Notification.requestPermission()}catch(e){}
-  permLabel();
-};
 const pad=n=>String(n).padStart(2,'0');
 const esc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
 const fdt=(d,m)=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';
@@ -310,33 +314,26 @@ $('ics').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([buildICS()],{type:'text/calendar;charset=utf-8'}));
   a.download='fawj1-timetable.ics';document.body.appendChild(a);a.click();a.remove();
 };
-function checkNotify(){
-  if(!('Notification' in window)||Notification.permission!=='granted')return;
-  const n=now(),dk=new Date().toDateString();let sent={};
-  try{sent=JSON.parse(localStorage.getItem('sent')||'{}')}catch(e){}
-  if(sent.d!==dk)sent={d:dk};
-  for(const o of occ(0)){
-    const c=cfg[o.s[3]],id=(o.rep?'r':'s')+o.a;
-    if(c.on&&!sent[id]&&n.min>=o.a-c.min&&n.min<o.a){
-      sent[id]=1;
-      const t=(o.rep?'تعويض · ':'')+KN[o.s[3]]+' بعد '+(o.a-n.min)+' د',ob={body:o.nm+' — '+o.pl,icon:'icon-192.png',dir:'rtl',lang:'ar',tag:id};
-      (navigator.serviceWorker?navigator.serviceWorker.ready:Promise.reject()).then(r=>r.showNotification(t,ob)).catch(()=>{try{new Notification(t,ob)}catch(e){}});
-    }
-  }
-  try{localStorage.setItem('sent',JSON.stringify(sent))}catch(e){}
-}
 $('helpBtn').onclick=()=>{const h=$('help');h.open=true;h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 const mq=matchMedia('(prefers-color-scheme: dark)');
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':mq.matches};
-function themeLabel(){$('theme').textContent=isDark()?'الوضع النهاري':'الوضع الليلي'}
+function themeIcon(){const d=isDark();$('theme').setAttribute('data-ic',d?'sun':'moon');$('theme').setAttribute('aria-label',d?'التبديل إلى الوضع النهاري':'التبديل إلى الوضع الليلي')}
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}themeIcon()}
 $('theme').onclick=()=>{
-  const t=isDark()?'light':'dark';
-  document.documentElement.setAttribute('data-theme',t);
-  try{localStorage.setItem('theme',t)}catch(e){}
-  themeLabel();
+  const t=isDark()?'light':'dark',root=document.documentElement;
+  if(reduceMotion()){applyTheme(t);return}
+  if(document.startViewTransition){
+    const r=$('theme').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    const end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    const vt=document.startViewTransition(()=>applyTheme(t));
+    vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${end}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  }else{
+    root.classList.add('tx');applyTheme(t);setTimeout(()=>root.classList.remove('tx'),700);
+  }
 };
-if(mq.addEventListener)mq.addEventListener('change',themeLabel);
-themeLabel();
+if(mq.addEventListener)mq.addEventListener('change',themeIcon);
+themeIcon();
 let dp=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const ua=navigator.userAgent||'';
@@ -374,7 +371,7 @@ const postApi=(path,body)=>fetch(CFG.pushApi+path,{method:'POST',headers:{'Conte
 async function curSub(){try{return await (await navigator.serviceWorker.ready).pushManager.getSubscription()}catch(e){return null}}
 async function pushLabel(){
   if(!CFG.pushApi){$('pushBox').hidden=true;return}
-  $('pushBox').hidden=false;$('perm').hidden=true;
+  $('pushBox').hidden=false;
   const sub=pushOk()?await curSub():null;
   $('pushBtn').textContent=sub?'إيقاف الإشعارات الفورية':'تفعيل الإشعارات الفورية';
   $('pushMsg').textContent=!pushOk()?(isIOS&&!standalone()?'على آيفون: ثبّت الموقع على الشاشة الرئيسية أولاً، ثم افتحه منها وفعّل الإشعارات.':'هذا المتصفح لا يدعم الإشعارات الفورية.'):(sub?'مفعّلة على هذا الجهاز. تغيير المدة أعلاه يُحفظ تلقائياً.':(isIOS&&!standalone()?'على آيفون: ثبّت الموقع على الشاشة الرئيسية أولاً، ثم افتحه منها.':''));
@@ -398,8 +395,8 @@ $('pushBtn').onclick=async()=>{
 let pt;
 function syncPrefs(){clearTimeout(pt);pt=setTimeout(async()=>{const sub=pushOk()&&await curSub();if(sub)postApi('/subscribe',{endpoint:sub.endpoint,prefs:cfg}).catch(()=>{})},1200)}
 fetch('config.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{CFG=j||{};pushLabel()}).catch(()=>{});
-renderCfg();permLabel();
-function tick(){renderStatus();renderRep();renderTabs();renderDay();checkNotify()}
+renderCfg();
+function tick(){renderStatus();renderRep();renderTabs();renderDay()}
 loadR();setInterval(tick,20000);setInterval(loadR,600000);
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
