@@ -8,5 +8,15 @@
   "place": "Classroom 16",
   "prof": "Prf Dhahraoui",
   "note": "اختبار الإشعارات"
+},
+  {
+  "date": "2026-12-30",
+  "start": "23:42",
+  "end": "23:47",
+  "name": "Test compensation 40",
+  "kind": "td",
+  "place": "Classroom 16",
+  "prof": "Prf Dhahraoui",
+  "note": "اختبار الإشعارات"
 }
 ]
